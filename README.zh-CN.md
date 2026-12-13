@@ -7,7 +7,7 @@
 ## 一条命令安装全部技能
 
 ```sh
-npx --yes github:Fangziyang0910/skills
+npx --yes --allow-git=root github:Fangziyang0910/skills
 ```
 
 需要 Node.js 20+ 和 Git。安装到本机已识别的 Codex、Claude Code、Antigravity CLI 和 Pi 用户目录，保留已有同名技能。安装后重新打开 Agent。详见[安装说明](INSTALL.md)。

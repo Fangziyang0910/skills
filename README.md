@@ -7,7 +7,7 @@
 ## Install all 34 skills
 
 ```sh
-npx --yes github:Fangziyang0910/skills
+npx --yes --allow-git=root github:Fangziyang0910/skills
 ```
 
 Requires Node.js 20+ and Git. Installs for detected Codex, Claude Code, Antigravity CLI and Pi users. Existing names are preserved. Restart your agent after installation. See [setup notes](INSTALL.md).

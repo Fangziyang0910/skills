@@ -3,7 +3,7 @@
 Run this from a terminal with Node.js 20+ and Git 2.34+.
 
 ```sh
-npx --yes github:Fangziyang0910/skills
+npx --yes --allow-git=root github:Fangziyang0910/skills
 ```
 
 This installs all 34 skills at user scope. The command runs the [installer](install.mjs) from GitHub. It fetches the [pinned sources](sources.json) over HTTPS. It does not run third-party setup scripts, change provider settings or start experiments.
