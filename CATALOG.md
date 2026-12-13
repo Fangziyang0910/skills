@@ -1,6 +1,6 @@
 # Selected upstream skills
 
-Each source links to a specific commit. Install the named folders under the indicated parent. For Automation use `0-autoresearch-skill/`. For Editing and Design the repository root is the skill. See [installation notes](INSTALL.md) for ARIS.
+Each source links to a specific commit. The installer uses [sources.json](sources.json) to select the listed folders. For Automation use `0-autoresearch-skill/`. For Editing and Design the repository root is the skill. See [installation notes](INSTALL.md) for ARIS.
 
 | Area | Source at pinned revision | Parent | Skill names |
 | --- | --- | --- | --- |

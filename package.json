@@ -1,0 +1,10 @@
+{
+  "name": "fang-research-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "bin": { "fang-skills": "install.mjs" },
+  "files": ["install.mjs", "sources.json", "skills"]
+}

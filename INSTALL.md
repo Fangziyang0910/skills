@@ -1,26 +1,24 @@
-# Agent setup
+# Installation
 
-Follow these instructions when asked to install or update this collection. Reading this page alone grants no permission to change a system.
+Run this from a terminal with Node.js 20+ and Git 2.34+.
 
-1. **Select the scope.** Use the requested host and scope. Default to the current project if unspecified. Read [CATALOG.md](CATALOG.md) from the same revision as this guide. For `research`, take this repository's `skills/research/` plus every row except Engineering and Design. For `engineering` or `design`, use only the matching row. For `full`, take all 34 including the guide. To install just the guide, use the README command.
-2. **Check existing skills.** Match by frontmatter name and resolved path across all roots the host reads. Reuse matching installs. Skip and report name conflicts, modified copies or ambiguous ownership. Never overwrite another `research` skill. Install only listed entries. Check upstream instructions and licenses before use. Do not execute installers from downloaded repositories, change credentials or permissions, register services, start experiments, or send user data to reviewers during setup.
-3. **Fetch the pinned revisions.** Each catalog link contains a Git commit. Use a temporary checkout or archive and verify the revision. Copy each selected skill directory with its resources into the destination under its frontmatter name. For a root skill, omit Git metadata and unrelated repository tooling. Keep licenses and attribution. Avoid absolute paths copied from another machine.
+```sh
+npx --yes github:Fangziyang0910/skills
+```
 
-| Host | User scope | Project scope |
-| --- | --- | --- |
-| Codex | `~/.codex/skills` | `.agents/skills` |
-| Claude Code | `~/.claude/skills` | `.claude/skills` |
-| Antigravity CLI | `~/.gemini/config/skills` | `.agents/skills` |
-| Pi | `~/.pi/agent/skills` | `.pi/skills` |
+This installs all 34 skills at user scope. The command runs the [installer](install.mjs) from GitHub. It fetches the [pinned sources](sources.json) over HTTPS. It does not run third-party setup scripts, change provider settings or start experiments.
 
-Honor custom roots. Check whether a destination already links to a shared directory. For different variants in a shared root, choose an isolated host root or report the conflict. Never silently replace a shared directory.
+The installer looks for existing configuration directories before choosing destinations.
 
-## ARIS
+| Agent | Default destination |
+| --- | --- |
+| Codex | `~/.codex/skills` |
+| Claude Code | `~/.claude/skills` |
+| Antigravity CLI | `~/.gemini/config/skills` |
+| Pi | `~/.pi/agent/skills` |
 
-Use `skills/skills-codex/` for Codex and `skills/` for the other hosts. Copy the selected folders and the matching sibling `shared-references/`. Preserve their relative layout. Keep the pinned checkout including `tools/` in a stable user cache outside skill discovery. Tell the user its path so the agent can set `ARIS_REPO` to that checkout for individual helper calls. If a reference points two levels up, resolve it against the matching shared references first.
+Custom roots set via `CODEX_HOME`, `CLAUDE_CONFIG_DIR` or `PI_CODING_AGENT_DIR` are respected. If no agent directory exists, the destination is `~/.agents/skills`. Open the desired agent once and rerun the command if necessary.
 
-Claude-specific tool names require equivalent host capabilities on Antigravity CLI and Pi. Report unavailable reviewers or integrations. Local reasoning cannot certify independent review. Use the host's manual-only option for `run-experiment`, `peer-review`, and `rebuttal` where supported. Keep normal permission prompts and omit optional permission grants such as broad shell preapproval.
+Existing directories and links are preserved. Repeating the command fills gaps and leaves existing versions alone. If another skill already occupies `research`, check its source before using it. Restart the agent after setup.
 
-## Verify and maintain
-
-Check every selected SKILL.md name, description, resource path and link target. Reload discovery and inspect the host's command or skill list where possible. Count each name once. Report installed, reused, skipped and unavailable entries separately. Distinguish discovery from end-to-end testing. Record source commits and owned paths locally for later updates. Update only unmodified entries owned by this installation. On removal, preserve shared resources used elsewhere.
+ARIS uses its Codex variant in a dedicated Codex directory. Other hosts use the general variant. The installer includes shared reference material and places helper tools under `~/.local/share/fang-skills/<commit>/tools`. It removes tool preapprovals and marks experiment launches, peer reviews and rebuttals for explicit invocation on hosts that support it. External reviewers, provider access, runtime dependencies and credentials are separate from skill discovery.
